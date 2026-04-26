@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import CtaSection from './components/sections/CtaSection';
 import BuildingPartnerSection from './components/sections/BuildingPartnerSection';
@@ -125,6 +126,7 @@ const App = () => {
       </main>
       <Footer onNavigate={onNavigate} />
       <FloatingContactWidgets />
+      <Analytics />
 
       {selectedTier && (
         <SignUpModal tier={selectedTier} onClose={() => setSelectedTier(null)} />
