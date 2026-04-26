@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { ArrowRightIcon, CheckIcon, Cross2Icon } from '@radix-ui/react-icons';
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, Cross2Icon } from '@radix-ui/react-icons';
 
 const SignUpModal = ({ tier, onClose }) => {
     const [form, setForm] = useState({
@@ -49,23 +49,34 @@ const SignUpModal = ({ tier, onClose }) => {
     const fieldClass = 'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none focus:border-slate-500';
 
     return (
-        <div className="fixed inset-0 z-100 flex items-center justify-center p-4" style={{ background: 'rgba(12,16,20,0.72)', backdropFilter: 'blur(8px)' }}>
+        <div className="fixed inset-0 z-100" style={{ background: 'rgba(12,16,20,0.72)', backdropFilter: 'blur(8px)' }}>
             <button type="button" onClick={onClose} aria-label="Close sign-up form" className="absolute inset-0 h-full w-full" />
-            <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-white/20 bg-slate-50 shadow-2xl">
-                <div className="bg-slate-900 px-7 py-5 text-white">
-                    <div className="flex items-start justify-between gap-4">
-                        <div>
-                            <p className="text-xs   text-gray-300 font-semibold">{tier.tier}</p>
-                            <p className="font-display text-4xl  leading-none mt-2">Project Assessment</p>
-                            <p className="text-xs   text-gray-300 mt-2">Tell us about your project and we&apos;ll follow up.</p>
+            <div className="relative z-10 flex min-h-full items-start justify-center overflow-y-auto p-4 sm:items-center sm:p-6">
+                <div className="flex w-full max-w-2xl max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-3xl border border-white/20 bg-slate-50 shadow-2xl sm:max-h-[calc(100dvh-3rem)]">
+                    <div className="shrink-0 bg-slate-900 px-5 py-5 text-white sm:px-7">
+                        <div className="flex items-start justify-between gap-4">
+                            <div className="flex items-start gap-3">
+                                <button
+                                    type="button"
+                                    onClick={onClose}
+                                    className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/80 hover:text-white"
+                                    aria-label="Back"
+                                >
+                                    <ArrowLeftIcon width={18} height={18} />
+                                </button>
+                                <div>
+                                    <p className="text-xs font-semibold text-gray-300">{tier.tier}</p>
+                                    <p className="font-display mt-2 text-3xl leading-none sm:text-4xl">Project Assessment</p>
+                                    <p className="mt-2 text-xs text-gray-300">Tell us about your project and we&apos;ll follow up.</p>
+                                </div>
+                            </div>
+                            <button type="button" onClick={onClose} className="text-white/70 hover:text-white" aria-label="Close">
+                                <Cross2Icon width={20} height={20} />
+                            </button>
                         </div>
-                        <button type="button" onClick={onClose} className="text-white/70 hover:text-white" aria-label="Close">
-                            <Cross2Icon width={20} height={20} />
-                        </button>
                     </div>
-                </div>
 
-                <div className="px-7 py-6">
+                    <div className="flex-1 overflow-y-auto px-5 py-6 [-webkit-overflow-scrolling:touch] sm:px-7">
                     {submitted ? (
                         <div className="text-center py-8">
                             <div className="mx-auto h-14 w-14 rounded-full bg-slate-900 text-gray-300 grid place-items-center">
@@ -130,6 +141,7 @@ const SignUpModal = ({ tier, onClose }) => {
                             </button>
                         </form>
                     )}
+                </div>
                 </div>
             </div>
         </div>
