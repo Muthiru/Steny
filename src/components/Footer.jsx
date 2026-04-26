@@ -15,7 +15,7 @@ const Footer = ({ onNavigate }) => (
           <a href="/" onClick={(event) => { event.preventDefault(); onNavigate('/'); }}>Home</a>
           <a href="/services" onClick={(event) => { event.preventDefault(); onNavigate('/services'); }}>Services</a>
           <a href="/gallery" onClick={(event) => { event.preventDefault(); onNavigate('/gallery'); }}>Gallery</a>
-          <a href="/pricing" onClick={(event) => { event.preventDefault(); onNavigate('/pricing'); }}>Save and Build</a>
+          <a href="/save-and-build" onClick={(event) => { event.preventDefault(); onNavigate('/save-and-build'); }}>Save and Build</a>
         </div>
       </div>
 
@@ -38,7 +38,7 @@ const Footer = ({ onNavigate }) => (
       <div className="footer-legal">
         <span>Reg. PVT-PJUPPYR</span>
         <span>NCA Certified</span>
-        <span>Website built by Tezzcomp Enterprices.</span>
+        <span>Website built by Tezzcomp Enterprices(0721981881).</span>
       </div>
     </div>
   </footer>

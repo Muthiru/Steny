@@ -16,7 +16,7 @@ const navLinks = [
 ];
 
 const serviceLinks = [
-  { label: 'Save and Build', path: '/pricing' },
+  { label: 'Save and Build', path: '/save-and-build' },
 ];
 
 const normalizePath = (path) => (path === '/' ? '/' : path.replace(/\/+$/, ''));
@@ -28,7 +28,7 @@ const Header = ({ currentPath, onNavigate }) => {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const normalizedCurrentPath = normalizePath(currentPath);
-  const isServicesGroupActive = ['/services', '/pricing'].includes(normalizedCurrentPath);
+  const isServicesGroupActive = ['/services', '/save-and-build'].includes(normalizedCurrentPath);
 
   useEffect(() => {
     const onScroll = () => {

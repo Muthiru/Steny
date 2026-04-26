@@ -100,13 +100,13 @@ const App = () => {
         return <FaqSection colors={colors} />;
       case '/contact':
         return <CtaSection colors={colors} variant="contact" onSignUp={() => openSignUp(defaultTier)} />;
-      case '/pricing':
+      case '/save-and-build':
         return <SaveBuildSection />;
       case '/':
       default:
         return (
           <>
-            <HeroSection onSignUp={() => openSignUp(defaultTier)} onSeeHowItWorks={() => onNavigate('/pricing')} />
+            <HeroSection onSignUp={() => openSignUp(defaultTier)} onSeeHowItWorks={() => onNavigate('/save-and-build')} />
             <ServicePerformanceSection />
             <BuildingPartnerSection />
             <ProblemSection colors={colors} />
