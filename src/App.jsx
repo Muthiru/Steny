@@ -1,24 +1,52 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Header from './components/Header';
-import Hero from './components/sections/Hero';
-import ProblemSection from './components/sections/ProblemSection';
-import SolutionSection from './components/sections/SolutionSection';
-import PortfolioSection from './components/sections/PortfolioSection';
-import HowItWorks from './components/sections/HowItWorks';
-import Pricing from './components/sections/Pricing';
-import TrustSafety from './components/sections/TrustSafety';
-import FaqSection from './components/sections/FaqSection';
 import CtaSection from './components/sections/CtaSection';
+import BuildingPartnerSection from './components/sections/BuildingPartnerSection';
+import FaqSection from './components/sections/FaqSection';
+import HeroSection from './components/sections/HeroSection';
+import PortfolioSection from './components/sections/PortfolioSection';
+import ProblemSection from './components/sections/ProblemSection';
+import SaveBuildSection from './components/sections/SaveBuildSection';
+import ServicePerformanceSection from './components/sections/ServicePerformanceSection';
+import ServicesSection from './components/sections/ServicesSection';
+import TestimonialsSection from './components/sections/TestimonialsSection';
 import Footer from './components/Footer';
 import SignUpModal from './components/SignUpModal';
+import FloatingContactWidgets from './components/FloatingContactWidgets';
+import AppCursor from './components/AppCursor';
 
 const colors = {
   navy: '#1f2937',
   gold: '#d1a340',
 };
 
+const normalizePath = (value) => {
+  if (!value) return '/';
+  const trimmed = value.split('?')[0]?.split('#')[0] ?? value;
+  return trimmed === '/' ? '/' : trimmed.replace(/\/+$/, '');
+};
+
+const getBrowserPathname = () => normalizePath(globalThis.location?.pathname ?? '/');
+
 const App = () => {
+  const [currentPath, setCurrentPath] = useState(() => getBrowserPathname());
   const [selectedTier, setSelectedTier] = useState(null);
+
+  const onNavigate = useCallback(
+    (path) => {
+      const nextPath = normalizePath(path);
+      if (nextPath === currentPath) return;
+      globalThis.history?.pushState({}, '', nextPath);
+      setCurrentPath(nextPath);
+    },
+    [currentPath]
+  );
+
+  useEffect(() => {
+    const onPopState = () => setCurrentPath(getBrowserPathname());
+    globalThis.addEventListener('popstate', onPopState);
+    return () => globalThis.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll('.reveal'));
@@ -35,14 +63,18 @@ const App = () => {
           }
         });
       },
-      { threshold: 0.01, rootMargin: '0px 0px -12% 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
     );
 
-    window.requestAnimationFrame(() => {
+    globalThis.requestAnimationFrame(() => {
       nodes.forEach((node) => observer.observe(node));
     });
     return () => observer.disconnect();
-  }, []);
+  }, [currentPath]);
+
+  useEffect(() => {
+    globalThis.scrollTo?.(0, 0);
+  }, [currentPath]);
 
   const defaultTier = useMemo(
     () => ({
@@ -56,28 +88,46 @@ const App = () => {
     []
   );
 
-  const openSignUp = (tier) => setSelectedTier(tier);
+  const openSignUp = useCallback((tier) => setSelectedTier(tier), []);
+
+  const page = useMemo(() => {
+    switch (normalizePath(currentPath)) {
+      case '/services':
+        return <ServicesSection />;
+      case '/gallery':
+        return <PortfolioSection />;
+      case '/faq':
+        return <FaqSection colors={colors} />;
+      case '/contact':
+        return <CtaSection colors={colors} variant="contact" onSignUp={() => openSignUp(defaultTier)} />;
+      case '/pricing':
+        return <SaveBuildSection />;
+      case '/':
+      default:
+        return (
+          <>
+            <HeroSection onSignUp={() => openSignUp(defaultTier)} onSeeHowItWorks={() => onNavigate('/pricing')} />
+            <ServicePerformanceSection />
+            <BuildingPartnerSection />
+            <ProblemSection colors={colors} />
+            <TestimonialsSection variant="home" />
+          </>
+        );
+    }
+  }, [currentPath, defaultTier, onNavigate, openSignUp]);
 
   return (
     <div className="page-shell min-h-screen">
-      <Header />
+      <AppCursor />
+      <Header currentPath={currentPath} onNavigate={onNavigate} />
       <main>
-        <section id="overview">
-          <Hero colors={colors} onSignUp={() => openSignUp(defaultTier)} />
-        </section>
-        <ProblemSection colors={colors} />
-        <SolutionSection colors={colors} />
-        <PortfolioSection colors={colors} />
-        <HowItWorks colors={colors} />
-        <Pricing colors={colors} onSignUp={openSignUp} />
-        <TrustSafety colors={colors} />
-        <FaqSection colors={colors} />
-        <CtaSection colors={colors} onSignUp={() => openSignUp(defaultTier)} />
+        {page}
       </main>
-      <Footer />
+      <Footer onNavigate={onNavigate} />
+      <FloatingContactWidgets />
 
       {selectedTier && (
-        <SignUpModal tier={selectedTier} onClose={() => setSelectedTier(null)} colors={colors} />
+        <SignUpModal tier={selectedTier} onClose={() => setSelectedTier(null)} />
       )}
     </div>
   );

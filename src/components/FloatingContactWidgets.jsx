@@ -1,8 +1,9 @@
 import { ChatBubbleIcon, Cross2Icon } from '@radix-ui/react-icons';
 import { useState } from 'react';
+import PropTypes from 'prop-types';
 
 const WHATSAPP_URL = 'https://wa.me/254140354543?text=Hi%20Steny%20team%2C%20I%20want%20to%20discuss%20my%20project.';
-const CALENDLY_URL = 'https://calendly.com';
+const CALENDLY_URL = 'https://calendly.com/stenylimited';
 
 const WhatsAppMark = ({ className = '' }) => (
   <svg
@@ -26,6 +27,10 @@ const WhatsAppMark = ({ className = '' }) => (
     />
   </svg>
 );
+
+WhatsAppMark.propTypes = {
+  className: PropTypes.string,
+};
 
 const FloatingContactWidgets = () => {
   const [open, setOpen] = useState(false);

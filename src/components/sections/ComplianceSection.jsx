@@ -15,7 +15,6 @@ const financialItems = [
   'Milestone-based release logic — funds move against verified progress',
   'Withdrawal protection — unspent contributions can be withdrawn with 30 days’ notice',
   'Continuity protection — if operations stop, trust-held client funds remain protected and returnable',
-  
 ];
 
 const ComplianceSection = ({ variant }) => {
@@ -24,7 +23,6 @@ const ComplianceSection = ({ variant }) => {
       <section id="compliance" className="save-build-compliance">
         <div className="save-build-compliance-head reveal reveal-up transition-all duration-500 ease-out">
           <p className="save-build-guide-kicker">Compliance & Governance</p>
-          
         </div>
 
         <div className="save-build-compliance-grid">
@@ -52,8 +50,6 @@ const ComplianceSection = ({ variant }) => {
             </ul>
           </article>
         </div>
-
-        
       </section>
     );
   }
@@ -115,3 +111,4 @@ ComplianceSection.defaultProps = {
 };
 
 export default ComplianceSection;
+
