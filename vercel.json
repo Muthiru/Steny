@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!_next/static|_next/image|favicon.ico|photos).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]
