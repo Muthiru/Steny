@@ -9,7 +9,7 @@ import {
 import contactBg from '../../../photos/contact.jpg';
 import handshakeBg from '../../../photos/handshake.jpg';
 
-const CONTACT_EMAIL = 'info@stenyrealtors.co.ke';
+const CONTACT_EMAIL = 'info@stenyrealtorsltd.co.ke';
 const CONTACT_PHONE_DISPLAY = '+254 140 354543';
 const CONTACT_PHONE_TEL = '+254140354543';
 const CONTACT_PHONE_WHATSAPP = '254140354543';
